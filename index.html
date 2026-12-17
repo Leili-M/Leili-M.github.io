@@ -1,288 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leili Motahari — AI, machine learning and data science. MSc student at University of Oulu, with a background in applied mathematics.">
+  <meta name="theme-color" content="#0e242d">
   <title>Leili Motahari — Portfolio</title>
-  <meta name="description" content="Leili Motahari — Applied Mathematics (Sharif University of Technology). Data Science • ML • CV • Teaching Assistant." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --muted: #4b5563;
-      --text: #111827;
-      --brand: #7c3aed; /* violet-600 */
-      --brand-2: #06b6d4; /* cyan-500 */
-      --ring: rgba(124, 58, 237, 0.25);
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background: linear-gradient(180deg, #ffffff 0%, #f9fafb 40%, #f3f4f6 100%); color: var(--text); }
-    a { color: var(--brand); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
-    header { position: sticky; top: 0; backdrop-filter: blur(10px); background: rgba(255,255,255,0.9); border-bottom: 1px solid #e5e7eb; z-index: 50; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; }
-    .brand { font-weight: 800; letter-spacing: 0.4px; color: var(--brand); }
-    .brand span { background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .nav a { color: var(--muted); font-weight: 600; margin-left: 16px; }
-    .nav a:hover { color: var(--text); }
-
-    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; padding: 56px 24px 24px; align-items: center; }
-    .hero-card { background: var(--card); border: 1px solid #e5e7eb; border-radius: 24px; padding: 28px; box-shadow: 0 6px 16px rgba(0,0,0,0.05); }
-    .hero h1 { margin: 0 0 10px; font-size: 42px; line-height: 1.1; color: var(--text); }
-    .hero p.lead { color: var(--muted); font-size: 18px; margin: 6px 0 20px; }
-    .chiprow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
-    .chip { padding: 7px 12px; border-radius: 999px; background: #eef2ff; border: 1px solid #c7d2fe; font-size: 13px; color: #3730a3; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
-    .button { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 12px; border: 1px solid #e5e7eb; background: #ffffff; color: var(--brand); font-weight: 700; letter-spacing: 0.2px; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08); }
-    .button.primary { background: linear-gradient(90deg, var(--brand), var(--brand-2)); border-color: transparent; color: white; box-shadow: 0 8px 20px var(--ring); }
-    .button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-decoration: none; }
-
-    .section { margin: 40px 0 24px; }
-    .section h2 { font-size: 26px; margin: 0 0 14px; letter-spacing: 0.3px; color: var(--text); }
-    .card { background: var(--card); border: 1px solid #e5e7eb; border-radius: 16px; padding: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-
-    .item { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-   .item h3 { margin: 0 0 4px; font-size: 18px; color: var(--text); }
-    .item p, li { color: var(--muted); }
-    .meta { color: #6b7280; font-size: 13px; margin-bottom: 6px; }
-
-    footer { border-top: 1px solid #e5e7eb; margin-top: 40px; padding: 22px 0 60px; color: var(--muted); background: #f9fafb; }
-
-    @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header>
-    <div class="nav container">
-      <div class="brand">Leili <span>Motahari</span></div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#research">Research</a>
-        <a href="#experience">TA</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header id="home" class="hero">
+    <nav class="site-nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home">Leili Motahari</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home" aria-current="page">Home</a><a href="#work">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        <a class="button button-outline" href="assets/Leili_Motahari_CV.pdf" download>CV ↓</a>
+      </div>
+    </nav>
+    <div class="hero-inner shell">
+      <div class="profile">
+        <div class="portrait" role="img" aria-label="Portrait placeholder"><span class="portrait-head"></span><span class="portrait-shoulders"></span><span>Your photo here</span></div>
+        <div class="intro">
+          <p class="location"><span class="location-dot"></span> Based in Oulu, Finland</p>
+          <h1>Leili Motahari</h1>
+          <p class="hero-role">Machine Learning · AI · Data Science</p>
+          <p class="degree"><strong>MSc · Computer Science and Engineering</strong><br>University of Oulu</p>
+          <p class="intro-copy">I enjoy turning questions into experiments, data into insights, and ideas into working systems. My background in applied mathematics shapes how I approach problems in AI, data science and software.</p>
+          <div class="hero-actions"><a class="button button-mint" href="#work">Explore my work →</a><a class="button button-outline" href="assets/Leili_Motahari_CV.pdf" download>CV ↓</a></div>
+          <div class="social-links"><a href="https://github.com/Leili-M" target="_blank" rel="noopener">GitHub →</a><a href="https://www.linkedin.com/in/leili-motahari-153655276/" target="_blank" rel="noopener">LinkedIn →</a><a href="mailto:leilimotahari@gmail.com">Email →</a></div>
+        </div>
+      </div>
+      <figure class="journey" aria-label="Academic journey from Sharif University of Technology in Tehran to University of Oulu in Finland">
+        <video id="journey-video" muted playsinline preload="auto" poster="assets/journey-start.jpg" aria-label="Animated map from Tehran to Oulu"><source src="assets/journey.mp4" type="video/mp4"></video>
+        <img class="journey-final" src="assets/journey-final.jpg" alt="Map showing the route ending at University of Oulu, Finland">
+        <figcaption class="sr-only">Sharif University of Technology, Tehran, 2020–2026. University of Oulu, Finland, 2026–present.</figcaption>
+      </figure>
     </div>
+    <div class="hero-foot shell"><a href="#work">Scroll to explore ↓</a><span>Map: Natural Earth · Photos: Masoud K (CC BY-SA 2.0), Mikko J. Putkonen (CC BY 4.0)</span></div>
   </header>
-
   <main>
-    <section class="hero container">
-      <div class="hero-card">
-        <h1>Applied Mathematics × Data & AI</h1>
-        <p class="lead">BS student at Sharif University of Technology (QS 2025 #342). Data Science, Machine Learning, Computer Vision, Speech/Text; Teaching Assistant experience across CS & DS courses.</p>
-        <div class="chiprow">
-          <div class="chip">Python</div>
-          <div class="chip">PyTorch</div>
-          <div class="chip">TensorFlow</div>
-          <div class="chip">scikit‑learn</div>
-          <div class="chip">XGBoost</div>
-          <div class="chip">OpenCV</div>
-          <div class="chip">NLP</div>
-          <div class="chip">ASR/TTS</div>
-          <div class="chip">Pandas</div>
-          <div class="chip">Matplotlib & Plotly</div>
-          <div class="chip">SQL</div>
-          <div class="chip">HTML/CSS</div>
-          <div class="chip">Tailwind/Bootstrap</div>
-        </div>
-        <div class="cta-row">
-          <a class="button primary" href="#contact">Get in touch</a>
-          <a class="button" href="https://github.com/Leili-M" target="_blank" rel="noopener">GitHub</a>
-          <a class="button" href="https://www.linkedin.com/in/leili-motahari-153655276/?originalSubdomain=ir" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button" href="https://scholar.google.com/citations?user=TxBy4FkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-          <a class="button" href="mailto:leilimotahari@gmail.com">Email</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="section" id="about">
-          <h2>About</h2>
-          <p class="lead">I’m passionate about data‑driven problem solving across speech/text, ML/DL, and computer vision. I enjoy building practical projects and supporting students as a TA.</p>
-          <p class="meta">Last updated: Oct 2025</p>
-        </div>
-        <div class="section" id="education">
-          <h2>Education</h2>
-          <div class="item">
-            <h3>Sharif University of Technology — BS in Applied Mathematics</h3>
-            <div class="meta">Sept 2020 – Sept 2025 • Tehran, Iran</div>
-        
+    <section class="section shell reveal" id="work" aria-labelledby="work-title">
+      <div class="section-header"><div><h2 id="work-title">Selected Work</h2><p>Explore my projects by topic. Select any node to see the details.</p></div><a class="text-link" href="https://github.com/Leili-M?tab=repositories" target="_blank" rel="noopener">All public projects →</a></div>
+      <div class="work-grid">
+        <div class="graph-panel">
+          <div class="graph" id="project-graph" aria-label="Interactive graph of selected projects by research and technical topic">
+            <svg id="graph-lines" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+            <div class="graph-center">My<br>work</div>
+            <div id="graph-nodes"></div>
           </div>
+          <div class="graph-legend"><span><i class="solid-dot"></i>Topic</span><span><i class="ring-dot"></i>Project</span><span><i class="active-dot"></i>Selected</span><span><i class="dotted-line"></i>Shared methods</span></div>
+          <div class="mobile-projects" id="mobile-projects" aria-label="Select a project"></div>
+          <noscript><p>Browse the public <a href="https://github.com/Leili-M?tab=repositories">GitHub repositories</a>.</p></noscript>
+        </div>
+        <article class="project-card" id="project-card" aria-live="polite">
+          <p class="eyebrow">LLM EVALUATION · 2026</p><h3>RAG System Evaluation</h3><p class="project-origin">University of Oulu</p>
+          <p class="card-copy">A black-box audit of a literature QA system across 183 research papers, testing retrieval, faithfulness and factual accuracy.</p>
+          <div class="metric"><strong>58</strong><div><b>test questions</b><small>7 question types</small></div></div>
+          <div class="tags"><span>Ragas</span><span>LLM-as-judge</span><span>Streamlit</span></div>
+          <div class="project-links"><a class="button button-dark" href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">View case study</a><div class="text-links"><a href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">GitHub →</a><a href="https://rag-system-evaluation-demo.streamlit.app/" target="_blank" rel="noopener">Live demo →</a></div></div>
+        </article>
+      </div>
+    </section>
+    <section class="section shell reveal" id="updates" aria-labelledby="updates-title">
+      <div class="section-header"><h2 id="updates-title">Latest Updates</h2></div>
+      <div class="updates-grid">
+        <article class="featured-news"><p class="eyebrow">DEC 2026 <span>·</span> AI Engineering</p><h3>Two agents,<br>one canvas.</h3><p>Built a painter and visual critic that collaborate through tool calls, iterative feedback and a shared canvas.</p><a class="text-link bottom-link" href="https://github.com/Leili-M/Multimodal-Art-Agents" target="_blank" rel="noopener">Explore the project <span>→</span></a></article>
+        <div class="news-list">
+          <article class="news-item"><div class="news-date"><p>DEC 2026</p><span>Evaluation</span></div><div><h3><a href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">Evaluating a RAG system</a></h3><p>Built a test set and investigated retrieval and answer quality.</p></div><span class="news-arrow" aria-hidden="true">→</span></article>
+          <article class="news-item"><div class="news-date"><p>OCT 2026</p><span>Hackathon</span></div><div><h3>3rd place at Junction Oulu</h3><p>Built and pitched a solution with my team at the hackathon.</p></div></article>
+          <article class="news-item"><div class="news-date"><p>OCT 2026</p><span>Innovation</span></div><div><h3>Pinni — a new way to explore local news</h3><p>Explored a map-based news experience in Kaleva Media’s innovation challenge.</p></div></article>
         </div>
       </div>
     </section>
-
-    <section class="container section" id="research">
-      <h2>Research Experience</h2>
-      <div class="grid">
-        <div class="item" style="grid-column: span 12;">
-          <h3>Multi‑Objective Human Speech Analysis using Whisper Models</h3>
-          <div class="meta">Fall 2025 – Present • Supervisor: Dr. Khalaj</div>
-          <ul>
-            <li>Developer on a pipeline that jointly performs ASR transcription, emotion recognition, and speaker ID for human speech analysis using Whisper.</li>
-          </ul>
-        </div>
-        <div class="item" style="grid-column: span 12;">
-          <h3>A Hundred Attacks in Distributed Systems</h3>
-          <div class="meta">Winter 2024 – Fall 2024 • Supervisor: Dr. Vaezi</div>
-          <ul>
-            <li>Reviewed 100+ attack types, countermeasures, and open questions; compiled a cohesive technical report inspired by HAL preprint 03657061.</li>
-          </ul>
-        </div>
-        <div class="item" style="grid-column: span 12;">
-          <h3>Transformer Neural Networks: Architecture and Mechanisms</h3>
-          <div class="meta">Summer 2024 • Supervisor: Dr. Sabzi</div>
-          <ul>
-            <li>Structured explanations of encoder–decoder, self‑attention, multi‑head attention with toy examples.</li>
-          </ul>
-        </div>
-        <div class="item" style="grid-column: span 12;">
-          <h3>Analysis of Learning‑Rate Scheduling in DNNs</h3>
-          <div class="meta">Summer 2024 • Supervisor: Dr. Sabzi</div>
-          <ul>
-            <li>Compared step, exponential, cosine annealing, and cyclical schedules with math forms and practical implications.</li>
-          </ul>
+    <section class="section shell reveal" id="research" aria-labelledby="research-title">
+      <div class="section-header"><h2 id="research-title">Research &amp; Academic Interests</h2></div>
+      <div class="research-grid">
+        <article class="research-card">
+          <p class="eyebrow">RESEARCH APPROACH</p><h3>From questions<br>to evidence.</h3>
+          <p>I enjoy making a question testable, building the right experiment, and understanding what the results actually tell us.</p>
+          <div class="research-cycle" aria-label="Research cycle: ask, build, evaluate and refine">
+            <div class="cycle-step ask"><b>Ask</b><span>Form a testable question</span></div><div class="cycle-arrow right-arrow" aria-hidden="true">→</div>
+            <div class="cycle-step build"><b>Build</b><span>Design a baseline</span></div><div class="cycle-arrow down-arrow" aria-hidden="true">↓</div>
+            <div class="cycle-step evaluate"><b>Evaluate</b><span>Inspect errors and results</span></div><div class="cycle-arrow left-arrow" aria-hidden="true">←</div>
+            <div class="cycle-step refine"><b>Refine</b><span>Revisit assumptions</span></div><div class="cycle-arrow up-arrow" aria-hidden="true">↑</div>
+          </div>
+          <div class="research-examples"><span>Examples:</span> <a href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">RAG evaluation</a> · <a href="https://github.com/Leili-M/Multimodal-Emotion-Disagreement" target="_blank" rel="noopener">Multimodal emotion study</a></div>
+        </article>
+        <div class="directions"><h3>Research directions</h3>
+          <article><h4>Trustworthy AI &amp; Model Evaluation</h4><p>How do we know when models and predictions are reliable?</p><span>Uncertainty · evaluation · recommender systems</span></article>
+          <article><h4>Multimodal Representation Learning</h4><p>How can different signals work together when they are incomplete or disagree?</p><span>Audio · vision · multimodal fusion</span></article>
+          <article><h4>Intelligent Information Access</h4><p>How can AI retrieve relevant knowledge and produce grounded answers?</p><span>RAG · information retrieval · knowledge graphs</span></article>
+          <article><h4>Applied Machine Learning</h4><p>How can learning systems solve problems in healthcare and real-world data?</p><span>Data-driven ML · healthcare applications</span></article>
         </div>
       </div>
     </section>
-
-    <section class="container section" id="experience">
-      <h2>Teaching Assistant Experience</h2>
-      <div class="grid">
-        <div class="item" style="grid-column: span 12;">
-          <ul>
-            <li><strong>Data Science</strong> — Fall 2025 (Dr. Khalaj): ML (SVM, DT, RF, KNN), K‑Means, PageRank, PCA, t‑SNE; AutoML (H2O), MLP, RNN/LSTM, DVC; scraping, DB population, hypothesis testing; slides on probability & statistics.</li>
-            <li><strong>Software Engineering</strong> — Fall 2025 (Dr. Rivadeh): Assignments/exams on design patterns, agile, and system architecture.</li>
-            <li><strong>Data Transmission & Computer Networks</strong> — Fall 2025 (Dr. Peyvandi): Theoretical assignments on OSI/TCP‑IP, routing, and network security.</li>
-            <li><strong>Discrete Mathematics</strong> — Spring 2025 (Dr. Ebrahimi): Logic, graph theory, combinatorics.</li>
-            <li><strong>Data Analysis & Regression</strong> — Spring 2025 (A. Kadivar): Graded quizzes and project reports; feedback on regression and feature engineering.</li>
-            <li><strong>Probability & Statistics</strong> — Spring 2025 (Dr. Sharifi‑Zarchi), Spring 2024 (Dr. Mostafid): Real‑data projects, hypothesis testing, linear regression.</li>
-            <li><strong>Python Programming (Data‑Science Focus)</strong> — Fall 2024 (A. Kadivar): Viz (Matplotlib, Seaborn, Plotly), debugging, EDA.</li>
-            <li><strong>Operating Systems</strong> — Spring 2024 (Dr. Vaezi): Scheduling, memory, filesystems.</li>
-            <li><strong>Python Programming</strong> — Spring 2023 & 2024 (Dr. Arminpour): Head TA; assignments, projects, exams for 100+ students/semester; mentored junior TAs.</li>
-          </ul>
+    <section class="section shell reveal" id="experience" aria-labelledby="experience-title">
+      <div class="section-header"><h2 id="experience-title">Experience &amp; Education</h2><a class="text-link" href="assets/Leili_Motahari_CV.pdf" download>Download CV ↓</a></div>
+      <div class="experience-grid">
+        <div class="experience-column"><h3>Professional experience</h3>
+          <article class="experience-item work-item"><time>SEP 2025 – SEP 2026</time><div><h4>Data Analyst &amp; Coordinator</h4><strong>D-mag.ir</strong><p>Extracted, cleaned and validated real-world datasets; used statistical analysis and visualization to support data journalism reports.</p></div></article>
+          <article class="experience-item work-item"><time>MAY 2023 – OCT 2024</time><div><h4>Python Programming Instructor</h4><strong>Tehran Institute of Technology</strong><p>Taught Python, algorithms and practical programming through hands-on projects for learners with diverse backgrounds.</p></div></article>
+        </div>
+        <div class="experience-column"><h3>Academic experience</h3>
+          <article class="experience-item"><time>SEP 2026 – PRESENT</time><h4>MSc · Computer Science and Engineering</h4><p>University of Oulu · Artificial Intelligence track</p></article>
+          <article class="experience-item"><time>2023 – 2025</time><h4>Teaching Assistant · Sharif</h4><p>Head TA in Python programming, mentoring 100+ students; TA for Data Science, Statistics, Regression, and other CS and mathematics courses.</p>
+            <details class="academic-details" id="academic-details">
+              <summary><span class="see-more">See more</span><span class="see-less">See less</span><span class="detail-count">All 9 teaching appointments</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+              <div class="academic-expansion">
+                <ul class="teaching-list">
+                  <li><div><strong>Data Science</strong><span>Dr. Khalaj · Fall 2025</span></div><p>Assignments and quizzes on ML, AutoML, neural networks, data collection and statistical reasoning.</p></li>
+                  <li><div><strong>Software Engineering</strong><span>Dr. Rivadeh · Fall 2025</span></div><p>Exercises on design patterns and agile methods.</p></li>
+                  <li><div><strong>Data Transmission &amp; Computer Networks</strong><span>Dr. Peyvandi · Fall 2025</span></div><p>Assignments on networking models, routing and security fundamentals.</p></li>
+                  <li><div><strong>Probability &amp; Statistics</strong><span>Dr. Sharifi-Zarchi · Spring 2025</span></div><p>Quizzes and small projects on hypothesis testing, linear modeling and real-world data.</p></li>
+                  <li><div><strong>Data Analysis &amp; Regression</strong><span>A. Kadivar · Spring 2025</span></div><p>Regression project grading and feature-engineering support.</p></li>
+                  <li><div><strong>Discrete Mathematics</strong><span>Dr. Ebrahimi · Spring 2025</span></div><p>Assignments on logic, graph theory and combinatorics.</p></li>
+                  <li><div><strong>Python Programming</strong><span>A. Kadivar · Fall 2024</span></div><p>Practical programming, visualization and exploratory data analysis.</p></li>
+                  <li><div><strong>Operating Systems</strong><span>Dr. Vaezi · Spring 2024</span></div><p>Assignments on process scheduling and memory management.</p></li>
+                  <li><div><strong>Python Programming · Head TA</strong><span>T. Arminpour · Spring 2023–Spring 2024</span></div><p>Mentored over 100 students and designed programming assignments.</p></li>
+                </ul>
+                <div class="prior-research"><h5>Previous research experience</h5><p>Transformer architectures and learning-rate scheduling in deep neural networks · Summer 2024</p><a href="https://github.com/Leili-M/Transformer_Neural_Network" target="_blank" rel="noopener">Transformer report →</a><a href="https://github.com/Leili-M/Learning-Rate-Scheduling" target="_blank" rel="noopener">Learning-rate study →</a></div>
+              </div>
+            </details>
+          </article>
+          <article class="experience-item"><time>SEP 2020 – FEB 2026</time><h4>BSc · Applied Mathematics</h4><p>Sharif University of Technology</p></article>
         </div>
       </div>
     </section>
-
-    <section class="container section" id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <div class="item" style="grid-column: span 6;">
-          <h3>Traffic Counter Project</h3>
-          <p>Traffic counting on video: vehicle detection, tracking, and flow analytics with reporting.</p>
-          <p class="meta">Python, OpenCV</p>
-          <p><a href="https://traffic-counter-project-l9fnpsk492wma8dkaic6vr.streamlit.app/" target="_blank" rel="noopener">Project Page</a> • <a href="https://github.com/leili-m/traffic-counter-project/blob/main/script.py" target="_blank" rel="noopener">Repository</a></p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Beauty Profitability Analysis — Product Insights (Digikala)</h3>
-          <p>Estimated product sales & customer satisfaction to pick high‑ROI products.</p>
-          <p class="meta">Python, pandas</p>
-          <p><a href="https://leili-m.github.io/DigikalaProject/" target="_blank" rel="noopener">Project Page</a></p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Data Science Course Projects</h3>
-          <p>Supervised/unsupervised ML, NLP, DL, and generative models across multiple datasets.</p>
-          <p class="meta">TensorFlow, PyTorch, NLTK, spaCy</p>
-          <p><a href="https://github.com/Leili-M/Data-Science-Assignments/tree/main" target="_blank" rel="noopener">Repository</a></p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Digital Image Processing (Final Project)</h3>
-          <p>Template matching for object detection; PatchMatch‑based inpainting after object removal.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="container section" id="skills">
-      <h2>Skills</h2>
-      <div class="grid">
-        <div class="item" style="grid-column: span 6;">
-          <h3>Programming Languages</h3>
-          <p>Python, Java, R, JavaScript</p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Speech & Text Processing</h3>
-          <p>Librosa, SpeechRecognition, WhisperX, Hugging Face, NLTK, spaCy; ASR & TTS experience (incl. Microsoft TTS for data generation)</p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>ML & DL</h3>
-          <p>scikit‑learn, XGBoost, LightGBM, Keras, TensorFlow, PyTorch; regression, classification, clustering, generative models; familiar with BERT & GPT.</p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Data Science & Visualization</h3>
-          <p>NumPy, pandas, SciPy, Matplotlib, Seaborn, Plotly, Streamlit</p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Computer Vision</h3>
-          <p>OpenCV</p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Tools & Web</h3>
-          <p>Git, SQL, HTML, CSS, SCSS, Tailwind CSS, Bootstrap</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="container section" id="work">
-      <h2>Work Experience</h2>
-      <div class="grid">
-        <div class="item" style="grid-column: span 12;">
-          <h3>Data Analyst & Coordinator — D‑mag.ir (Analytical Magazine)</h3>
-          <div class="meta">Sep 2025 – Present</div>
-          <p>Reviewed journal reports for methodological correctness and clear communication; coordinated report workflows for consistency and accuracy.</p>
-        </div>
-        <div class="item" style="grid-column: span 12;">
-          <h3>Python Programming Instructor — Tehran Institute of Technology (MFT)</h3>
-          <div class="meta">May 2023 – Oct 2024</div>
-          <p>Designed and taught courses on algorithms, Python, and advanced applications with hands‑on problem solving.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="container section" id="extras">
-      <h2>Languages, Volunteering & Other</h2>
-      <div class="grid">
-        <div class="item" style="grid-column: span 6;">
-          <h3>Languages</h3>
-          <p>Persian (native); English — IELTS 7 (L8, R6, W6, S7), valid Dec 2024–Dec 2026.</p>
-        </div>
-        <div class="item" style="grid-column: span 6;">
-          <h3>Volunteering</h3>
-          <p>Game Theory Workshop Staff @ Rasta (Summer 2024): co‑designed accessible content for high‑school students using storytelling and interactive teaching.</p>
-        </div>
-        <div class="item" style="grid-column: span 12;">
-          <h3>Other</h3>
-          <p>10+ years piano; charcoal drawing (realistic style); award‑winning mobile photography.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="container section" id="contact">
-      <h2>Contact</h2>
-      <div class="item">
-        <p>Email: <a href="mailto:leilimotahari@gmail.com">leilimotahari@gmail.com</a></p>
-        <p>Phone: <a href="tel:+989129458379">(+98) 912 945 8379</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/leili-motahari-153655276/?originalSubdomain=ir" target="_blank" rel="noopener">linkedin.com/in/leili-motahari</a></p>
-        <p>GitHub: <a href="https://github.com/Leili-M" target="_blank" rel="noopener">github.com/Leili-M</a></p>
-        <p>Google Scholar: <a href="https://scholar.google.com/citations?user=TxBy4FkAAAAJ&hl=en" target="_blank" rel="noopener">scholar profile</a></p>
+    <section class="section shell reveal" id="skills" aria-labelledby="skills-title">
+      <div class="section-header"><h2 id="skills-title">Technical Skills</h2></div>
+      <div class="skills-grid">
+        <article><h3>Programming &amp; Querying</h3><p class="skill-methods">Python · R · Java · JavaScript · SQL</p><p>Building analysis pipelines, models and working software.</p></article>
+        <article><h3>AI Engineering &amp; LLMs</h3><p class="skill-methods">Multi-agent orchestration · Google ADK<br>LiteLLM · RAG · Ragas · LLM-as-judge</p><p>Agent-based systems, tool calling and grounded evaluation.</p></article>
+        <article><h3>Machine Learning &amp; Deep Learning</h3><p class="skill-methods">PyTorch · scikit-learn · XGBoost<br>TensorFlow / Keras · Hugging Face Transformers</p><p>Classification, clustering, fine-tuning and model evaluation.</p></article>
+        <article><h3>Data Science &amp; Statistics</h3><p class="skill-methods">NumPy · pandas · regression<br>Hypothesis testing · graph analysis</p><p>Real-world data analysis, visualization and statistical reasoning.</p></article>
+        <article><h3>Multimodal &amp; Signal Processing</h3><p class="skill-methods">Whisper · SpeechT5 · Librosa · OpenCV<br>Image processing · multimodal fusion</p><p>Speech, vision and multimodal representation learning.</p></article>
+        <article><h3>Software &amp; Delivery</h3><p class="skill-methods">Git · Streamlit · HTML / CSS<br>Plotly · Matplotlib · Seaborn</p><p>Interactive demos, documented projects and data storytelling.</p></article>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container">© <span id="y"></span> Leili Motahari. Built with vanilla HTML/CSS. Hosted on GitHub Pages.</div>
-  </footer>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+  <footer class="contact" id="contact"><div class="shell">
+    <div class="contact-grid reveal"><div><p class="eyebrow">Contact</p><h2>Let’s get in touch.</h2><p>I’m interested in research collaborations and opportunities in AI, machine learning and data science.</p><a class="button button-mint" href="mailto:leilimotahari@gmail.com">Send me an email →</a></div>
+      <div class="contact-links"><a href="mailto:leilimotahari@gmail.com"><span>Email</span><b>leilimotahari@gmail.com</b><i>→</i></a><a href="https://github.com/Leili-M" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/Leili-M</b><i>→</i></a><a href="https://www.linkedin.com/in/leili-motahari-153655276/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Leili Motahari</b><i>→</i></a></div>
+    </div><div class="footer-line"><span>© 2026 Leili Motahari</span><span>Oulu, Finland</span></div>
+  </div></footer>
+</body></html>
