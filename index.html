@@ -15,7 +15,7 @@
       <a class="brand" href="#home">Leili Motahari</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button">Menu</button>
       <div class="nav-links" id="nav-links">
-        <a href="#home" aria-current="page">Home</a><a href="#work">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        <a href="#home" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
         <a class="button button-outline" href="assets/Leili_Motahari_CV.pdf" download>CV ↓</a>
       </div>
     </nav>
@@ -42,25 +42,19 @@
   </header>
   <main>
     <section class="section shell reveal" id="work" aria-labelledby="work-title">
-      <div class="section-header"><div><h2 id="work-title">Selected Work</h2><p>Explore my projects by topic. Select any node to see the details.</p></div><a class="text-link" href="https://github.com/Leili-M?tab=repositories" target="_blank" rel="noopener">All public projects →</a></div>
-      <div class="work-grid">
-        <div class="graph-panel">
-          <div class="graph" id="project-graph" aria-label="Interactive graph of selected projects by research and technical topic">
-            <svg id="graph-lines" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-            <div class="graph-center">My<br>work</div>
-            <div id="graph-nodes"></div>
-          </div>
-          <div class="graph-legend"><span><i class="solid-dot"></i>Topic</span><span><i class="ring-dot"></i>Project</span><span><i class="active-dot"></i>Selected</span><span><i class="dotted-line"></i>Shared methods</span></div>
-          <div class="mobile-projects" id="mobile-projects" aria-label="Select a project"></div>
-          <noscript><p>Browse the public <a href="https://github.com/Leili-M?tab=repositories">GitHub repositories</a>.</p></noscript>
+      <div class="section-header work-header">
+        <div><h2 id="work-title">Selected Work</h2><p>Explore the connections between my projects and research interests.</p></div>
+        <a class="button button-dark" href="projects.html">View all projects →</a>
+      </div>
+      <div class="graph-panel home-graph-panel">
+        <div class="graph home-graph" id="project-graph" aria-label="Interactive graph of selected projects by technical topic">
+          <svg id="graph-lines" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+          <div class="graph-center">My<br>work</div>
+          <div id="graph-nodes"></div>
         </div>
-        <article class="project-card" id="project-card" aria-live="polite">
-          <p class="eyebrow">LLM EVALUATION · 2026</p><h3>RAG System Evaluation</h3><p class="project-origin">University of Oulu</p>
-          <p class="card-copy">A black-box audit of a literature QA system across 183 research papers, testing retrieval, faithfulness and factual accuracy.</p>
-          <div class="metric"><strong>58</strong><div><b>test questions</b><small>7 question types</small></div></div>
-          <div class="tags"><span>Ragas</span><span>LLM-as-judge</span><span>Streamlit</span></div>
-          <div class="project-links"><a class="button button-dark" href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">View case study</a><div class="text-links"><a href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">GitHub →</a><a href="https://rag-system-evaluation-demo.streamlit.app/" target="_blank" rel="noopener">Live demo →</a></div></div>
-        </article>
+        <div class="graph-legend"><span><i class="solid-dot"></i>Topic</span><span><i class="ring-dot"></i>Project</span><span><i class="active-dot"></i>Featured project</span><span><i class="dotted-line"></i>Shared methods</span></div>
+        <div class="mobile-projects" id="mobile-projects" aria-label="Project graph"></div>
+        <noscript><p class="graph-fallback">Explore <a href="projects.html#emotion">Voice &amp; Face Emotion Recognition</a>, <a href="projects.html#whisper">Fine-Tuning Whisper</a>, and <a href="projects.html#digikala">Digikala Data Analysis</a>.</p></noscript>
       </div>
     </section>
     <section class="section shell reveal" id="updates" aria-labelledby="updates-title">

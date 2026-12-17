@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Leili Motahari's machine learning, data science, computer vision, speech and AI engineering projects.">
+  <meta name="theme-color" content="#0e242d">
+  <title>Projects — Leili Motahari</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="projects-page">
+  <a class="skip" href="#project-catalog">Skip to catalog</a>
+  <header class="subpage-hero">
+    <nav class="site-nav shell" aria-label="Main navigation">
+      <a class="brand" href="index.html">Leili Motahari</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a>
+        <a class="button button-outline" href="assets/Leili_Motahari_CV.pdf" download>CV ↓</a>
+      </div>
+    </nav>
+    <div class="subpage-heading shell">
+      <div>
+        <a class="back-link" href="index.html#work">← Back to portfolio</a>
+        <h1>Projects</h1>
+        <p>From research questions to experiments, practical systems and data-driven insights.</p>
+      </div>
+      <a class="button button-outline" href="https://github.com/Leili-M?tab=repositories" target="_blank" rel="noopener">Explore GitHub ↗</a>
+    </div>
+  </header>
+  <main class="shell catalog-shell">
+    <section aria-label="Filter projects" class="catalog-toolbar">
+      <div class="catalog-search-row">
+        <div><h2>Explore my work</h2><p id="project-count" class="result-count" aria-live="polite">10 projects</p></div>
+        <label class="catalog-search">
+          <span class="sr-only">Search projects</span><span class="search-icon" aria-hidden="true"></span>
+          <input type="search" id="project-search" placeholder="Search projects or methods">
+        </label>
+      </div>
+      <div class="catalog-filters" aria-label="Project categories">
+        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All projects</button>
+        <button type="button" class="filter-chip" data-filter="multi" aria-pressed="false">Speech &amp; Multimodal</button>
+        <button type="button" class="filter-chip" data-filter="data" aria-pressed="false">Data Science</button>
+        <button type="button" class="filter-chip" data-filter="nlp" aria-pressed="false">NLP &amp; LLMs</button>
+        <button type="button" class="filter-chip" data-filter="agents" aria-pressed="false">Agentic AI</button>
+        <button type="button" class="filter-chip" data-filter="vision" aria-pressed="false">Computer Vision</button>
+      </div>
+      <noscript><p class="result-count">All projects are shown. Filtering requires JavaScript.</p></noscript>
+    </section>
+    <section class="project-catalog" id="project-catalog" aria-label="Project catalog">
+      <article id="emotion" class="portfolio-project featured-project" data-topic="multi">
+        <div class="project-visual emotion-visual">
+          <div class="visual-caption"><span>Speaker-independent test set</span><span>CREMA-D</span></div>
+          <div class="visual-metric"><strong>81.8<span>%</span></strong><span>Stacking accuracy</span></div>
+          <div class="visual-bars" aria-label="Audio model 67.8 percent, visual model 68.0 percent, stacking fusion 81.8 percent accuracy">
+            <div><span>Voice</span><i style="--value:67.8%"></i><b>67.8%</b></div>
+            <div><span>Face</span><i style="--value:68%"></i><b>68.0%</b></div>
+            <div class="best-result"><span>Fusion</span><i style="--value:81.8%"></i><b>81.8%</b></div>
+          </div>
+        </div>
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Featured · Multimodal AI</span><time datetime="2026">2026</time></p>
+          <h3>When Voice and Face Disagree</h3>
+          <p class="project-affiliation">University of Oulu · Team research project</p>
+          <p class="project-description">Investigating modality conflict in audio-visual emotion recognition. Compared speech and face models, analyzed disagreement, and used stacking to improve recognition across unseen speakers.</p>
+          <div class="tags"><span>ResNet18</span><span>CREMA-D</span><span>Multimodal fusion</span></div>
+          <div class="catalog-links"><a href="https://leili-m.github.io/Multimodal-Emotion-Disagreement/" class="primary-link" target="_blank" rel="noopener">View project ↗</a><a href="https://github.com/Leili-M/Multimodal-Emotion-Disagreement" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="whisper" class="portfolio-project featured-project" data-topic="multi">
+        <div class="project-visual whisper-visual">
+          <div class="visual-caption"><span>Word error rate</span><span>Speechocean762</span></div>
+          <div class="visual-metric visual-transition"><strong>65.4<span>%</span></strong><i>→</i><strong>21.7<span>%</span></strong></div>
+          <div class="visual-bars" aria-label="Word error rate before fine-tuning 65.4 percent; after fine-tuning 21.7 percent">
+            <div><span>Baseline</span><i style="--value:65.4%"></i><b>65.4%</b></div>
+            <div class="best-result"><span>Fine-tuned</span><i style="--value:21.7%"></i><b>21.7%</b></div>
+          </div>
+        </div>
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Featured · Speech recognition</span><time datetime="2025">2025</time></p>
+          <h3>Fine-Tuning Whisper</h3>
+          <p class="project-affiliation">Sharif University of Technology</p>
+          <p class="project-description">Adapted Whisper-tiny.en for non-native and child speech. Built a reproducible preprocessing, training and evaluation pipeline and inspected recognition errors before and after fine-tuning.</p>
+          <div class="tags"><span>Whisper</span><span>Hugging Face</span><span>ASR</span></div>
+          <div class="catalog-links"><a href="https://leili-m.github.io/Fine-Tuning-Whisper-Non-Native-Speech/" class="primary-link" target="_blank" rel="noopener">View project ↗</a><a href="https://github.com/Leili-M/Fine-Tuning-Whisper-Non-Native-Speech" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="digikala" class="portfolio-project featured-project" data-topic="data">
+        <div class="project-visual digikala-visual">
+          <div class="visual-caption"><span>E-commerce data</span><span>Digikala</span></div>
+          <div class="visual-metric"><strong>1M<span>+</span></strong><span>Reviews, prices &amp; transactions</span></div>
+          <div class="data-dimensions" aria-label="Analysis dimensions"><span>Sentiment</span><span>Demand</span><span>Pricing</span></div>
+        </div>
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Featured · Data science</span></p>
+          <h3>Digikala Product Insights</h3>
+          <p class="project-affiliation">Applied data analysis · E-commerce</p>
+          <p class="project-description">Analyzed large-scale retail data to identify opportunities in beauty and skincare products, combining sentiment analysis, demand estimation and pricing correlations.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>Statistical analysis</span></div>
+          <div class="catalog-links"><a href="https://leili-m.github.io/DigikalaProject/" class="primary-link" target="_blank" rel="noopener">View project ↗</a><a href="https://github.com/Leili-M/DigikalaProject" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="speecht5" class="portfolio-project" data-topic="multi">
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Speech synthesis</span></p>
+          <h3>Fine-Tuning SpeechT5 for Persian TTS</h3>
+          <p class="project-affiliation">Sharif University of Technology</p>
+          <p class="project-description">Adapted a pretrained English text-to-speech model to Persian, extending the tokenizer and handling text normalization, speaker embeddings and waveform generation for a low-resource language.</p>
+          <div class="compact-metric"><strong>32</strong><span>speakers in the Persian dataset</span></div>
+          <div class="tags"><span>SpeechT5</span><span>HiFi-GAN</span><span>SpeechBrain</span></div>
+          <div class="catalog-links"><a href="https://github.com/Leili-M/Fine-tuning-SpeechT5-for-Persian-TTS" class="primary-link" target="_blank" rel="noopener">View project on GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="rag" class="portfolio-project" data-topic="nlp">
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>LLM Evaluation</span><time datetime="2026">2026</time></p>
+          <h3>RAG System Evaluation</h3>
+          <p class="project-affiliation">University of Oulu</p>
+          <p class="project-description">A black-box audit of a literature QA system across 183 research papers, evaluating retrieval, faithfulness and factual accuracy with a benchmark of seven question types.</p>
+          <div class="compact-metric"><strong>58</strong><span>evaluation questions</span></div>
+          <div class="tags"><span>Ragas</span><span>LLM-as-judge</span><span>Streamlit</span></div>
+          <div class="catalog-links"><a href="https://rag-system-evaluation-demo.streamlit.app/" class="primary-link" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="art" class="portfolio-project" data-topic="agents">
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Agentic AI</span><time datetime="2026">2026</time></p>
+          <h3>Multimodal Art Agents</h3>
+          <p class="project-affiliation">University of Oulu</p>
+          <p class="project-description">A painter and a visual critic collaborate on a shared canvas, iteratively evaluating and improving artwork through feedback and tool calls.</p>
+          <div class="compact-metric"><strong>2</strong><span>collaborating agents</span></div>
+          <div class="tags"><span>Google ADK</span><span>Gemma</span><span>Tool calling</span></div>
+          <div class="catalog-links"><a href="https://multimodal-art-agents.streamlit.app/" class="primary-link" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Leili-M/Multimodal-Art-Agents" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="paper" class="portfolio-project" data-topic="nlp">
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Information retrieval</span><time datetime="2024">2024</time></p>
+          <h3>Paper Explorer</h3>
+          <p class="project-affiliation">Sharif University of Technology</p>
+          <p class="project-description">Exploring research literature through citation networks, PageRank, semantic search with Sentence-BERT and retrieval-augmented generation.</p>
+          <div class="tags"><span>Graph analysis</span><span>Sentence-BERT</span><span>RAG</span></div>
+          <div class="catalog-links"><a href="https://github.com/Leili-M/FDS_Project_Fall2024" class="primary-link" target="_blank" rel="noopener">View project on GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="traffic" class="portfolio-project" data-topic="data">
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Data science</span></p>
+          <h3>Traffic Flow &amp; Tourism Analysis</h3>
+          <p class="project-affiliation">Sharif University of Technology</p>
+          <p class="project-description">Modeled multi-year traffic flow to study seasonal travel and tourism hubs, using graph-based movement models, clustering and interactive visualization.</p>
+          <div class="tags"><span>Graph analysis</span><span>Clustering</span><span>Streamlit</span></div>
+          <div class="catalog-links"><a href="https://traffic-counter-project-l9fnpsk492wma8dkaic6vr.streamlit.app/" class="primary-link" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Leili-M/Traffic-Counter-Project" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="xray" class="portfolio-project" data-topic="vision">
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Computer vision</span></p>
+          <h3>Pneumonia Detection from Chest X-rays</h3>
+          <p class="project-affiliation">Sharif University of Technology · Course project</p>
+          <p class="project-description">An image classification experiment using transfer learning with VGG16 to detect pneumonia patterns in chest X-rays. Not a clinical diagnostic tool.</p>
+          <div class="compact-metric"><strong>77.4%</strong><span>reported test accuracy</span></div>
+          <div class="tags"><span>VGG16</span><span>Transfer learning</span><span>Classification</span></div>
+          <div class="catalog-links"><a href="https://github.com/Leili-M/Pneumonia_Detection_from_Chest-Xrays" class="primary-link" target="_blank" rel="noopener">View project on GitHub ↗</a></div>
+        </div>
+      </article>
+      <article id="symposium" class="portfolio-project" data-topic="agents">
+        <div class="portfolio-project-body">
+          <p class="project-meta"><span>Agentic AI</span><span class="development-status">In development</span></p>
+          <h3>Symposium</h3>
+          <p class="project-affiliation">University of Oulu</p>
+          <p class="project-description">An experimental multi-agent pipeline for researching a topic, generating dialogue, fact-checking and synthesizing speech.</p>
+          <div class="tags"><span>Multi-agent AI</span><span>Python</span><span>Kokoro</span></div>
+          <div class="catalog-links"><a href="https://github.com/Leili-M/symposium" class="primary-link" target="_blank" rel="noopener">View project on GitHub ↗</a></div>
+        </div>
+      </article>
+    </section>
+    <div id="catalog-empty" class="catalog-empty" hidden><h3>No matching projects</h3><p>Try a different search or category.</p><button id="reset-filters" class="button button-dark" type="button">Clear filters</button></div>
+  </main>
+  <footer class="contact subpage-footer"><div class="shell">
+    <div class="subpage-footer-body">
+      <div><h2>Interested in my work?</h2><p>Let’s talk about research collaboration, AI and data science opportunities.</p></div>
+      <a class="button button-mint" href="index.html#contact">Get in touch →</a>
+    </div>
+    <div class="footer-line"><span>© 2026 Leili Motahari</span><span>Oulu, Finland</span></div>
+  </div></footer>
+</body>
+</html>
