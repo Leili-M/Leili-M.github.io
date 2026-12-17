@@ -15,7 +15,7 @@
       <a class="brand" href="#home">Leili Motahari</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button">Menu</button>
       <div class="nav-links" id="nav-links">
-        <a href="#home" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        <a href="#home" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="journalism.html">Data Journalism</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
         <a class="button button-outline" href="assets/Leili_Motahari_CV.pdf" download>CV ↓</a>
       </div>
     </nav>
@@ -35,7 +35,7 @@
       <figure class="journey" aria-label="Academic journey from Sharif University of Technology in Tehran to University of Oulu in Finland">
         <video id="journey-video" muted playsinline preload="auto" poster="assets/journey-start.jpg" aria-label="Animated map from Tehran to Oulu"><source src="assets/journey.mp4" type="video/mp4"></video>
         <img class="journey-final" src="assets/journey-final.jpg" alt="Map showing the route ending at University of Oulu, Finland">
-        <figcaption class="sr-only">Sharif University of Technology, Tehran, 2020–2026. University of Oulu, Finland, 2026–present.</figcaption>
+        <figcaption class="sr-only">Sharif University of Technology, Tehran, 2020–2025. University of Oulu, Finland, 2026–present.</figcaption>
       </figure>
     </div>
     <div class="hero-foot shell"><a href="#work">Scroll to explore ↓</a><span>Map: Natural Earth · Photos: Masoud K (CC BY-SA 2.0), Mikko J. Putkonen (CC BY 4.0)</span></div>
@@ -43,29 +43,40 @@
   <main>
     <section class="section shell reveal" id="work" aria-labelledby="work-title">
       <div class="section-header work-header">
-        <div><h2 id="work-title">Selected Work</h2><p>Explore the connections between my projects and research interests.</p></div>
+        <div><h2 id="work-title">Selected Work</h2><p>Select any project in the graph to explore its details.</p></div>
         <a class="button button-dark" href="projects.html">View all projects →</a>
       </div>
+      <div class="work-grid interactive-work-grid">
       <div class="graph-panel home-graph-panel">
         <div class="graph home-graph" id="project-graph" aria-label="Interactive graph of selected projects by technical topic">
           <svg id="graph-lines" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
           <div class="graph-center">My<br>work</div>
           <div id="graph-nodes"></div>
         </div>
-        <div class="graph-legend"><span><i class="solid-dot"></i>Topic</span><span><i class="ring-dot"></i>Project</span><span><i class="active-dot"></i>Featured project</span><span><i class="dotted-line"></i>Shared methods</span></div>
+        <div class="graph-legend"><span><i class="solid-dot"></i>Topic</span><span><i class="ring-dot"></i>Project</span><span><i class="active-dot"></i>Selected project</span><span><i class="dotted-line"></i>Shared methods</span></div>
         <div class="mobile-projects" id="mobile-projects" aria-label="Project graph"></div>
         <noscript><p class="graph-fallback">Explore <a href="projects.html#emotion">Voice &amp; Face Emotion Recognition</a>, <a href="projects.html#whisper">Fine-Tuning Whisper</a>, and <a href="projects.html#digikala">Digikala Data Analysis</a>.</p></noscript>
+      </div>
+      <article class="project-card graph-detail" id="graph-detail" aria-label="Selected project details">
+        <div class="graph-card-top"><p class="eyebrow" id="detail-kicker">Featured · Multimodal AI</p><span id="detail-count" class="graph-count">1 / 10</span></div>
+        <div id="detail-content" class="detail-content">
+          <h3 id="detail-title">When Voice and Face Disagree</h3>
+          <p class="project-origin" id="detail-origin">University of Oulu · Team research project</p>
+          <p class="card-copy" id="detail-description">Investigating modality conflict in audio-visual emotion recognition.</p>
+          <div class="metric" id="detail-metric"><strong>81.8%</strong><span>Stacking accuracy</span></div>
+          <div class="tags" id="detail-tags"></div>
+        </div>
+        <div class="project-links"><a class="button button-dark" id="detail-link" href="projects.html#emotion">View project →</a><a class="text-link" id="detail-github" href="https://github.com/Leili-M/Multimodal-Emotion-Disagreement" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <div class="graph-card-controls"><span id="detail-mode">Auto preview</span><button type="button" class="preview-toggle" id="preview-toggle" aria-pressed="false">Pause</button></div>
+      </article>
       </div>
     </section>
     <section class="section shell reveal" id="updates" aria-labelledby="updates-title">
       <div class="section-header"><h2 id="updates-title">Latest Updates</h2></div>
-      <div class="updates-grid">
-        <article class="featured-news"><p class="eyebrow">DEC 2026 <span>·</span> AI Engineering</p><h3>Two agents,<br>one canvas.</h3><p>Built a painter and visual critic that collaborate through tool calls, iterative feedback and a shared canvas.</p><a class="text-link bottom-link" href="https://github.com/Leili-M/Multimodal-Art-Agents" target="_blank" rel="noopener">Explore the project <span>→</span></a></article>
-        <div class="news-list">
+      <div class="news-list editorial-updates">
+          <article class="news-item"><div class="news-date"><p>DEC 2026</p><span>AI Engineering</span></div><div><h3><a href="https://github.com/Leili-M/Multimodal-Art-Agents" target="_blank" rel="noopener">Two agents, one canvas</a></h3><p>Built a painter and visual critic that collaborate through tool calls, iterative feedback and a shared canvas.</p></div><span class="news-arrow" aria-hidden="true">→</span></article>
           <article class="news-item"><div class="news-date"><p>DEC 2026</p><span>Evaluation</span></div><div><h3><a href="https://github.com/Leili-M/RAG-System-Evaluation" target="_blank" rel="noopener">Evaluating a RAG system</a></h3><p>Built a test set and investigated retrieval and answer quality.</p></div><span class="news-arrow" aria-hidden="true">→</span></article>
-          <article class="news-item"><div class="news-date"><p>OCT 2026</p><span>Hackathon</span></div><div><h3>3rd place at Junction Oulu</h3><p>Built and pitched a solution with my team at the hackathon.</p></div></article>
-          <article class="news-item"><div class="news-date"><p>OCT 2026</p><span>Innovation</span></div><div><h3>Pinni — a new way to explore local news</h3><p>Explored a map-based news experience in Kaleva Media’s innovation challenge.</p></div></article>
-        </div>
+          <article class="news-item"><div class="news-date"><p>OCT 2026</p><span>Hackathon</span></div><div><h3>3rd place at Junction Oulu</h3><p>Built and pitched a solution with my team at the hackathon.</p></div><span class="award-badge" aria-label="Third place">3rd</span></article>
       </div>
     </section>
     <section class="section shell reveal" id="research" aria-labelledby="research-title">
@@ -99,10 +110,10 @@
         </div>
         <div class="experience-column"><h3>Academic experience</h3>
           <article class="experience-item"><time>SEP 2026 – PRESENT</time><h4>MSc · Computer Science and Engineering</h4><p>University of Oulu · Artificial Intelligence track</p></article>
-          <article class="experience-item"><time>2023 – 2025</time><h4>Teaching Assistant · Sharif</h4><p>Head TA in Python programming, mentoring 100+ students; TA for Data Science, Statistics, Regression, and other CS and mathematics courses.</p>
-            <details class="academic-details" id="academic-details">
-              <summary><span class="see-more">See more</span><span class="see-less">See less</span><span class="detail-count">All 9 teaching appointments</span><span class="chevron" aria-hidden="true">⌄</span></summary>
-              <div class="academic-expansion">
+          <article class="experience-item"><time>SEP 2020 – SEP 2025</time><h4>BSc · Applied Mathematics</h4><p>Sharif University of Technology</p></article>
+          <details class="academic-details" id="academic-details">
+            <summary><span class="see-more">View my teaching assistantships</span><span class="see-less">Hide my teaching assistantships</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+            <div class="academic-expansion">
                 <ul class="teaching-list">
                   <li><div><strong>Data Science</strong><span>Dr. Khalaj · Fall 2025</span></div><p>Assignments and quizzes on ML, AutoML, neural networks, data collection and statistical reasoning.</p></li>
                   <li><div><strong>Software Engineering</strong><span>Dr. Rivadeh · Fall 2025</span></div><p>Exercises on design patterns and agile methods.</p></li>
@@ -114,11 +125,8 @@
                   <li><div><strong>Operating Systems</strong><span>Dr. Vaezi · Spring 2024</span></div><p>Assignments on process scheduling and memory management.</p></li>
                   <li><div><strong>Python Programming · Head TA</strong><span>T. Arminpour · Spring 2023–Spring 2024</span></div><p>Mentored over 100 students and designed programming assignments.</p></li>
                 </ul>
-                <div class="prior-research"><h5>Previous research experience</h5><p>Transformer architectures and learning-rate scheduling in deep neural networks · Summer 2024</p><a href="https://github.com/Leili-M/Transformer_Neural_Network" target="_blank" rel="noopener">Transformer report →</a><a href="https://github.com/Leili-M/Learning-Rate-Scheduling" target="_blank" rel="noopener">Learning-rate study →</a></div>
-              </div>
-            </details>
-          </article>
-          <article class="experience-item"><time>SEP 2020 – FEB 2026</time><h4>BSc · Applied Mathematics</h4><p>Sharif University of Technology</p></article>
+            </div>
+          </details>
         </div>
       </div>
     </section>

@@ -11,15 +11,16 @@
   const projects = [
     {id:'art',topic:'agents',x:100,y:70,label:'Art Agents',position:'above',title:'Multimodal Art Agents'},
     {id:'symposium',topic:'agents',x:92,y:207,label:'Symposium',position:'below',title:'Symposium'},
-    {id:'rag',topic:'nlp',x:795,y:60,label:'RAG Evaluation',position:'right',title:'RAG System Evaluation'},
-    {id:'paper',topic:'nlp',x:785,y:158,label:'Paper Explorer',position:'right',title:'Paper Explorer'},
-    {id:'digikala',topic:'data',x:905,y:221,label:'Digikala',position:'above',title:'Digikala Data Analysis',featured:true,detail:'E-commerce analysis'},
-    {id:'traffic',topic:'data',x:899,y:335,label:'Traffic Analysis',position:'below',title:'Traffic Flow & Tourism Analysis'},
+    {id:'rag',topic:'nlp',x:810,y:57,label:'RAG Evaluation',position:'above',title:'RAG System Evaluation'},
+    {id:'paper',topic:'nlp',x:795,y:146,label:'Paper Explorer',position:'above',title:'Paper Explorer'},
+    {id:'digikala',topic:'data',x:889,y:224,label:'Digikala',position:'above',title:'Digikala Data Analysis',featured:true,detail:'E-commerce analysis'},
+    {id:'traffic',topic:'data',x:890,y:335,label:'Traffic Analysis',position:'below',title:'Traffic Flow & Tourism Analysis'},
     {id:'xray',topic:'vision',x:778,y:445,label:'Chest X-rays',position:'below',title:'Pneumonia Detection from Chest X-rays'},
-    {id:'emotion',topic:'multi',x:89,y:321,label:'Voice & Face',position:'above',title:'Voice & Face Emotion Recognition',featured:true,detail:'Audio-visual fusion'},
-    {id:'whisper',topic:'multi',x:86,y:430,label:'Whisper Fine-Tuning',position:'below',title:'Fine-Tuning Whisper',featured:true,detail:'Speech recognition'},
+    {id:'emotion',topic:'multi',x:115,y:306,label:'Voice & Face',position:'above',title:'Voice & Face Emotion Recognition',featured:true,detail:'Audio-visual fusion'},
+    {id:'whisper',topic:'multi',x:135,y:430,label:'Whisper Fine-Tuning',position:'below',title:'Fine-Tuning Whisper',featured:true,detail:'Speech recognition'},
     {id:'speecht5',topic:'multi',x:392,y:427,label:'Persian SpeechT5',position:'below',title:'Fine-Tuning SpeechT5 for Persian TTS'}
   ];
+  const detailData = {"emotion":{"title":"When Voice and Face Disagree","kicker":"Featured · Multimodal AI","origin":"University of Oulu · Team research project","description":"Investigating modality conflict in audio-visual emotion recognition. Compared speech and face models, analyzed disagreement, and used stacking to improve recognition across unseen speakers.","metric":["81.8%","Stacking accuracy · unseen speakers"],"tags":["ResNet18","CREMA-D","Multimodal fusion"],"github":"https://github.com/Leili-M/Multimodal-Emotion-Disagreement"},"whisper":{"title":"Fine-Tuning Whisper","kicker":"Featured · Speech recognition","origin":"Sharif University of Technology","description":"Adapted Whisper-tiny.en for non-native and child speech. Built a reproducible preprocessing, training and evaluation pipeline and inspected recognition errors before and after fine-tuning.","metric":["65.4% → 21.7%","Word error rate before and after fine-tuning"],"tags":["Whisper","Hugging Face","ASR"],"github":"https://github.com/Leili-M/Fine-Tuning-Whisper-Non-Native-Speech"},"digikala":{"title":"Digikala Product Insights","kicker":"Featured · Data science","origin":"Applied data analysis · E-commerce","description":"Analyzed large-scale retail data to identify opportunities in beauty and skincare products, combining sentiment analysis, demand estimation and pricing correlations.","metric":["1M+","Reviews, prices and transactions"],"tags":["Python","pandas","Statistical analysis"],"github":"https://github.com/Leili-M/DigikalaProject"},"speecht5":{"title":"Fine-Tuning SpeechT5 for Persian TTS","kicker":"Speech synthesis","origin":"Sharif University of Technology","description":"Adapted a pretrained English text-to-speech model to Persian, extending the tokenizer and handling text normalization, speaker embeddings and waveform generation for a low-resource language.","metric":["32","speakers in the Persian dataset"],"tags":["SpeechT5","HiFi-GAN","SpeechBrain"],"github":"https://github.com/Leili-M/Fine-tuning-SpeechT5-for-Persian-TTS"},"rag":{"title":"RAG System Evaluation","kicker":"LLM Evaluation","origin":"University of Oulu","description":"A black-box audit of a literature QA system across 183 research papers, evaluating retrieval, faithfulness and factual accuracy with a benchmark of seven question types.","metric":["58","evaluation questions"],"tags":["Ragas","LLM-as-judge","Streamlit"],"github":"https://github.com/Leili-M/RAG-System-Evaluation"},"art":{"title":"Multimodal Art Agents","kicker":"Agentic AI","origin":"University of Oulu","description":"A painter and a visual critic collaborate on a shared canvas, iteratively evaluating and improving artwork through feedback and tool calls.","metric":["2","collaborating agents"],"tags":["Google ADK","Gemma","Tool calling"],"github":"https://github.com/Leili-M/Multimodal-Art-Agents"},"paper":{"title":"Paper Explorer","kicker":"Information retrieval","origin":"Sharif University of Technology","description":"Exploring research literature through citation networks, PageRank, semantic search with Sentence-BERT and retrieval-augmented generation.","metric":null,"tags":["Graph analysis","Sentence-BERT","RAG"],"github":"https://github.com/Leili-M/FDS_Project_Fall2024"},"traffic":{"title":"Traffic Flow & Tourism Analysis","kicker":"Data science","origin":"Sharif University of Technology","description":"Modeled multi-year traffic flow to study seasonal travel and tourism hubs, using graph-based movement models, clustering and interactive visualization.","metric":null,"tags":["Graph analysis","Clustering","Streamlit"],"github":"https://github.com/Leili-M/Traffic-Counter-Project"},"xray":{"title":"Pneumonia Detection from Chest X-rays","kicker":"Computer vision","origin":"Sharif University of Technology · Course project","description":"An image classification experiment using transfer learning with VGG16 to detect pneumonia patterns in chest X-rays. Not a clinical diagnostic tool.","metric":["77.4%","reported test accuracy"],"tags":["VGG16","Transfer learning","Classification"],"github":"https://github.com/Leili-M/Pneumonia_Detection_from_Chest-Xrays"},"symposium":{"title":"Symposium","kicker":"Agentic AI","origin":"University of Oulu","description":"An experimental multi-agent pipeline for researching a topic, generating dialogue, fact-checking and synthesizing speech.","metric":null,"tags":["Multi-agent AI","Python","Kokoro"],"github":"https://github.com/Leili-M/symposium"}};
   const el = (tag, cls, content) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -40,8 +41,9 @@
       graphLines.append(line);
     }
     function graphLink(obj,topic){
-      const a=el('a',(topic?'graph-topic':'graph-node')+(obj.featured?' featured-node':''));
-      a.href=topic?'projects.html?topic='+obj.id:'projects.html#'+obj.id;
+      const a=el('button',(topic?'graph-topic':'graph-node')+(obj.featured?' featured-node':''));
+      a.type='button'; a.setAttribute('aria-pressed','false');
+      a.addEventListener('click',()=>selectProject(topic?projects.find(p=>p.topic===obj.id).id:obj.id,true));
       a.style.left=obj.x/10+'%'; a.style.top=obj.y/5+'%';
       a.style.setProperty('--node-color',topic?obj.color:getTopic(obj.topic).color);
       a.dataset[topic?'topic':'project']=obj.id;
@@ -49,16 +51,6 @@
       const label=el('span','node-label '+(obj.position||'above'),topic?obj.name:obj.label);
       if(obj.detail)label.append(el('small','',obj.detail));
       a.append(el('span','graph-dot'),label);
-      const highlight=on=>{
-        graphLines.querySelectorAll('.graph-line').forEach(line=>{
-          const edges=topic?[obj.id,...projects.filter(p=>p.topic===obj.id).map(p=>p.id)]:[obj.id,obj.topic];
-          line.classList.toggle('active',on&&edges.includes(line.dataset.edge));
-        });
-      };
-      a.addEventListener('mouseenter',()=>highlight(true));
-      a.addEventListener('mouseleave',()=>highlight(false));
-      a.addEventListener('focus',()=>highlight(true));
-      a.addEventListener('blur',()=>highlight(false));
       graphNodes.append(a);
     }
     topics.forEach(t=>addLine(center,t,t.id));
@@ -69,16 +61,53 @@
       graphLink(t,true);
       const branch=el('div','mobile-branch');
       branch.style.setProperty('--node-color',t.color);
-      const topic=el('a','mobile-topic',t.name);topic.href='projects.html?topic='+t.id;
+      const topic=el('button','mobile-topic',t.name);topic.type='button';topic.addEventListener('click',()=>selectProject(projects.find(p=>p.topic===t.id).id,true));
       branch.append(topic);
       const leaves=el('div','mobile-leaves');
       projects.filter(p=>p.topic===t.id).forEach(p=>{
-        const a=el('a','mobile-node'+(p.featured?' featured-node':''),p.label);
-        a.href='projects.html#'+p.id; a.setAttribute('aria-label',p.title);
+        const a=el('button','mobile-node'+(p.featured?' featured-node':''),p.label);
+        a.type='button';a.dataset.project=p.id;a.setAttribute('aria-label',p.title);a.addEventListener('click',()=>selectProject(p.id,true));
         leaves.append(a);graphLink(p,false);
       });
       branch.append(leaves);mobile.append(branch);
     });
+    const order=['emotion','whisper','digikala',...projects.filter(p=>!p.featured).map(p=>p.id)];
+    const get=id=>document.getElementById(id);
+    const card=get('graph-detail'), toggle=get('preview-toggle'), mode=get('detail-mode');
+    let active='emotion', paused=reduced, locked=false, inView=false, timer=null;
+    const schedule=()=>{
+      clearTimeout(timer);
+      if(!paused&&!locked&&inView&&!document.hidden) timer=setTimeout(()=>selectProject(order[(order.indexOf(active)+1)%order.length]),7200);
+    };
+    function selectProject(id,manual=false){
+      const p=projects.find(p=>p.id===id), d=detailData[id];
+      if(!p||!d||!card)return;
+      active=id;
+      if(manual){locked=true;paused=true;}
+      document.querySelectorAll('[data-project]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.project===id)));
+      graphNodes.querySelectorAll('[data-topic]').forEach(n=>{n.classList.toggle('active',n.dataset.topic===p.topic);n.setAttribute('aria-pressed',String(n.dataset.topic===p.topic));});
+      graphLines.querySelectorAll('.graph-line').forEach(n=>n.classList.toggle('active',[id,p.topic].includes(n.dataset.edge)));
+      get('detail-kicker').textContent=d.kicker;get('detail-title').textContent=d.title;get('detail-origin').textContent=d.origin;get('detail-description').textContent=d.description;
+      const metric=get('detail-metric');metric.hidden=!d.metric;metric.replaceChildren();
+      if(d.metric)metric.append(el('strong','',d.metric[0]),el('span','',d.metric[1]));
+      get('detail-tags').replaceChildren(...d.tags.map(t=>el('span','',t)));
+      get('detail-count').textContent=(order.indexOf(id)+1)+' / '+order.length;
+      get('detail-link').href='projects.html#'+id;get('detail-github').href=d.github;
+      mode.textContent=locked?'Selected project':paused?'Preview paused':'Auto preview';
+      toggle.textContent=paused?'Resume':'Pause';toggle.setAttribute('aria-pressed',String(paused));
+      toggle.setAttribute('aria-label',paused?'Resume automatic project preview':'Pause automatic project preview');
+      if(!reduced){card.classList.remove('card-change');void card.offsetWidth;card.classList.add('card-change');}
+      if(manual&&window.matchMedia('(max-width:760px)').matches)card.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'});
+      schedule();
+    }
+    toggle.addEventListener('click',()=>{paused=!paused;locked=false;selectProject(active);});
+    if('IntersectionObserver' in window){new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;schedule();},{threshold:.2}).observe(card);}
+    else inView=true;
+    document.addEventListener('visibilitychange',schedule);
+    card.addEventListener('mouseenter',()=>clearTimeout(timer));card.addEventListener('mouseleave',schedule);
+    card.addEventListener('focusin',()=>clearTimeout(timer));card.addEventListener('focusout',schedule);
+    selectProject(active);
+
   }
 
   const catalog=document.querySelector('#project-catalog');
